@@ -15,45 +15,52 @@ class MenuItem {
 }
 
 const menuItems = <MenuItem>[
-
+  MenuItem(
+    title: "Botones",
+    subtitle: "varios Botones en flutter",
+    link: "/buttons",
+    icon: Icons.smart_button_outlined,
+  ),
 
   MenuItem(
-  title: "Botones", 
-  subtitle: "varios Botones en flutter", 
-  link: "/buttons", 
-  icon: Icons.smart_button_outlined),
+    title: 'Tarjetas',
+    subtitle: 'Un contenedor estilizado',
+    link: '/cards',
+    icon: Icons.credit_card,
+  ),
 
   MenuItem(
-  title: 'Tarjetas',
-  subtitle: 'Un contenedor estilizado',
-  link: '/cards',
-  icon: Icons.credit_card),
+    title: 'Indicadores de progreso',
+    subtitle: 'Generales y controlados',
+    link: '/progress',
+    icon: Icons.refresh_rounded,
+  ),
 
   MenuItem(
-  title: 'Indicadores de progreso',
-  subtitle: 'Generales y controlados',
-  link: '/progress',
-  icon: Icons.refresh_rounded),
+    title: 'Snackbars y diálogos',
+    subtitle: 'Indicadores en pantalla',
+    link: '/snackbars',
+    icon: Icons.info_outline,
+  ),
 
   MenuItem(
-  title: 'Snackbars y diálogos',
-  subtitle: 'Indicadores en pantalla',
-  link: '/snackbars',
-  icon: Icons.info_outline),
+    title: 'Animated container',
+    subtitle: 'Un contenedor(stateful) animado',
+    link: '/animated',
+    icon: Icons.check_box_outline_blank_rounded,
+  ),
 
   MenuItem(
-  title: 'Animated container',
-  subtitle: 'Un contenedor(stateful) animado',
-  link: '/animated',
-  icon: Icons.check_box_outline_blank_rounded),
+    title: 'UI Controls + Tiles',
+    subtitle: 'Checkbox, Radio, Switch y Slider',
+    link: '/ui-controls',
+    icon: Icons.car_rental_outlined,
+  ),
 
   MenuItem(
-  title: 'UI Controls + Tiles',
-  subtitle: 'Checkbox, Radio, Switch y Slider',
-  link: '/ui-controls',
-  icon: Icons.car_rental_outlined),
-
-
+    title: 'Introduccion a la aplicacion',
+    subtitle: 'onboarding app',
+    link: '/tutorial',
+    icon: Icons.help_outline,
+  ),
 ];
-
-
