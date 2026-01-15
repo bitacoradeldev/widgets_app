@@ -17,25 +17,35 @@ class MenuItem {
 const menuItems = <MenuItem>[
 
 
-  MenuItem(title: "Botones", 
+  MenuItem(
+  title: "Botones", 
   subtitle: "varios Botones en flutter", 
   link: "/buttons", 
   icon: Icons.smart_button_outlined),
 
-  MenuItem(title: 'Tarjetas',
+  MenuItem(
+  title: 'Tarjetas',
   subtitle: 'Un contenedor estilizado',
   link: '/cards',
   icon: Icons.credit_card),
 
-  MenuItem(title: 'Indicadores de progreso',
+  MenuItem(
+  title: 'Indicadores de progreso',
   subtitle: 'Generales y controlados',
   link: '/progress',
   icon: Icons.refresh_rounded),
 
-    MenuItem(title: 'Snackbars y diálogos',
+  MenuItem(
+  title: 'Snackbars y diálogos',
   subtitle: 'Indicadores en pantalla',
   link: '/snackbars',
-  icon: Icons.info_outline)
+  icon: Icons.info_outline),
+
+  MenuItem(
+  title: 'Animated container',
+  subtitle: 'Un contenedor(stateful) animado',
+  link: '/animated',
+  icon: Icons.check_box_outline_blank_rounded),
 
 
 ];
