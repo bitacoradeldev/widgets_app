@@ -109,8 +109,8 @@ class _UiControlViewState extends State<_UiControlView> {
         ),
 
         CheckboxListTile(
-          title: const Text('¿Quieres almmuerzo?'),
-          value: wantsBreakFast,
+          title: const Text('¿Quieres almuerzo?'),
+          value: wantsLunch,
           onChanged: (value) => setState(() {
             wantsLunch = !wantsLunch;
           }),
