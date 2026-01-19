@@ -1,13 +1,112 @@
 import 'package:flutter/material.dart';
 
 class UiControlsScreen extends StatelessWidget {
-
   static const name = 'ui_controls_screen';
-  
+
   const UiControlsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    return Scaffold(
+      appBar: AppBar(title: const Text('UI Controls')),
+      body: const _UiControlView(),
+    );
+  }
+}
+
+class _UiControlView extends StatefulWidget {
+  const _UiControlView();
+
+  @override
+  State<_UiControlView> createState() => _UiControlViewState();
+}
+
+enum Transportation { car, plane, boat, submarine }
+
+class _UiControlViewState extends State<_UiControlView> {
+  bool isDeveloper = true;
+  Transportation selectedTransportation = Transportation.car;
+  bool wantsBreakFast = false;
+  bool wantsLunch = false;
+  bool wantsDinner = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView(
+      physics: const ClampingScrollPhysics(),
+      children: [
+        SwitchListTile(
+          title: const Text('Developer Mode'),
+          subtitle: const Text('Controles adicionales'),
+          value: isDeveloper,
+          onChanged: (value) {
+            setState(() {
+              isDeveloper = !isDeveloper;
+            });
+          },
+        ),
+
+        RadioGroup<Transportation>(
+          groupValue: selectedTransportation,
+          onChanged: (value) {
+            if (value != null) {
+              setState(() {
+                selectedTransportation = value;
+              });
+            }
+          },
+          child: ExpansionTile(
+            title: const Text('Vehiculo de transporte'),
+            subtitle: Text('$selectedTransportation'),
+            children: [
+              RadioListTile(
+                title: const Text('By car'),
+                subtitle: const Text('Viajar por carro'),
+                value: Transportation.car,
+              ),
+              RadioListTile(
+                title: const Text('By boat'),
+                subtitle: const Text('Viajar por barco'),
+                value: Transportation.boat,
+              ),
+              RadioListTile(
+                title: const Text('By plane'),
+                subtitle: const Text('Viajar por avión'),
+                value: Transportation.plane,
+              ),
+              RadioListTile(
+                title: const Text('By submarine'),
+                subtitle: const Text('Viajar por submarino'),
+                value: Transportation.submarine,
+              ),
+            ],
+          ),
+        ),
+
+        CheckboxListTile(
+          title: const Text('¿Quieres desayuno?'),
+          value: wantsBreakFast,
+          onChanged: (value) => setState(() {
+            wantsBreakFast = !wantsBreakFast;
+          }),
+        ),
+
+        CheckboxListTile(
+          title: const Text('¿Quieres almuerzo?'),
+          value: wantsLunch,
+          onChanged: (value) => setState(() {
+            wantsLunch = !wantsLunch;
+          }),
+        ),
+
+        CheckboxListTile(
+          title: const Text('¿Quieres cena?'),
+          value: wantsDinner,
+          onChanged: (value) => setState(() {
+            wantsDinner = !wantsDinner;
+          }),
+        ),
+      ],
+    );
   }
 }
