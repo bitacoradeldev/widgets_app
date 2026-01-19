@@ -105,6 +105,9 @@ class _InfiniteScrollScreenState extends State<InfiniteScrollScreen> {
           child: ListView.builder(
             controller: scrollController,
             itemCount: imagesIds.length,
+            padding: EdgeInsets.only(
+              bottom: MediaQuery.of(context).padding.bottom,
+            ),
             itemBuilder: (context, index) {
               return FadeInImage(
                 fit: BoxFit.cover,
