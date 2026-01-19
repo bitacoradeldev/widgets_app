@@ -11,6 +11,7 @@ void main() {
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
       systemNavigationBarColor: Colors.transparent,
+      systemNavigationBarDividerColor: Colors.transparent,
       systemNavigationBarIconBrightness: Brightness.dark,
     ),
   );
@@ -29,11 +30,20 @@ class MainApp extends ConsumerWidget {
     // final selectedColor = ref.watch(selectedColorProvider);
     final AppTheme appTheme = ref.watch(themeNotifierProvider);
 
-    return MaterialApp.router(
-      title: 'Flutter Widgets App',
-      routerConfig: appRouter,
-      debugShowCheckedModeBanner: false,
-      theme: appTheme.getTheme(),
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: const SystemUiOverlayStyle(
+        systemNavigationBarColor: Colors.transparent,
+        systemNavigationBarDividerColor: Colors.transparent,
+        systemNavigationBarIconBrightness: Brightness.dark,
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness: Brightness.dark,
+      ),
+      child: MaterialApp.router(
+        title: 'Flutter Widgets App',
+        routerConfig: appRouter,
+        debugShowCheckedModeBanner: false,
+        theme: appTheme.getTheme(),
+      ),
     );
   }
 }
