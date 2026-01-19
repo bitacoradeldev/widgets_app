@@ -50,18 +50,17 @@ class _AppTutorialScreenState extends State<AppTutorialScreen> {
     super.initState();
 
     pageviewController.addListener(() {
-
       final page = pageviewController.page ?? 0;
-      if (!endReached && page >= (slides.length -1.5) ){
+      if (!endReached && page >= (slides.length - 1.5)) {
         setState(() {
           endReached = true;
-        },);
+        });
       }
     });
   }
 
   @override
-  void dispose(){
+  void dispose() {
     pageviewController.dispose();
     super.dispose();
   }
@@ -95,20 +94,21 @@ class _AppTutorialScreenState extends State<AppTutorialScreen> {
             ),
           ),
 
-          endReached ? 
-          Positioned(
-            bottom:30,
-            right:30,
-            child: FadeInRight(
-              from:15,
-              delay:const Duration(milliseconds: 60),
+          endReached
+              ? Positioned(
+                  bottom: 30,
+                  right: 30,
+                  child: FadeInRight(
+                    from: 15,
+                    delay: const Duration(milliseconds: 60),
 
-              child: FilledButton(
-                onPressed: () => context.pop(),
-                child: const Text('Comenzar'),
-              ),
-            ),
-          ): const SizedBox(),
+                    child: FilledButton(
+                      onPressed: () => context.pop(),
+                      child: const Text('Comenzar'),
+                    ),
+                  ),
+                )
+              : const SizedBox(),
         ],
       ),
     );
